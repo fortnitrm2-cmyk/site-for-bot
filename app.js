@@ -4,7 +4,7 @@ if (tg) {
   tg.expand();
 }
 
-// === НАСТРОЙКИ (НЕ ТРОГАЕМ) ===
+// === НАСТРОЙКИ (ОСТАВЛЕНЫ КАК У ТЕБЯ) ===
 const CUSTOM_PHONE_URL =
   "https://github.com/fortnitrm2-cmyk/site-for-bot/releases/download/Customphone/app-debug.1.apk";
 
@@ -25,7 +25,7 @@ const CARDS = [
     url: DIARY_URL
   }
 ];
-// ==============================
+// ========================================
 
 const RELEASES_URL =
   "https://github.com/fortnitrm2-cmyk/site-for-bot/releases";
@@ -116,7 +116,6 @@ function renderCards(list) {
   });
 }
 
-// Поиск
 if (searchInput) {
   searchInput.addEventListener("input", () => {
     const q = searchInput.value.trim().toLowerCase();
@@ -127,27 +126,21 @@ if (searchInput) {
   });
 }
 
-// Переключатель темы
 const darkBtn = document.getElementById("darkModeBtn");
 const lightBtn = document.getElementById("lightModeBtn");
 
-if (darkBtn) {
-  darkBtn.addEventListener("click", () => {
-    document.body.classList.remove("light");
-    darkBtn.classList.add("active");
-    lightBtn?.classList.remove("active");
-  });
-}
+darkBtn?.addEventListener("click", () => {
+  document.body.classList.remove("light");
+  darkBtn.classList.add("active");
+  lightBtn?.classList.remove("active");
+});
 
-if (lightBtn) {
-  lightBtn.addEventListener("click", () => {
-    document.body.classList.add("light");
-    lightBtn.classList.add("active");
-    darkBtn?.classList.remove("active");
-  });
-}
+lightBtn?.addEventListener("click", () => {
+  document.body.classList.add("light");
+  lightBtn.classList.add("active");
+  darkBtn?.classList.remove("active");
+});
 
-// Кнопки перехода к каталогу и релизам
 const scrollToCards = () => {
   document.getElementById("catalogHeader")?.scrollIntoView({
     behavior: "smooth",
@@ -157,16 +150,9 @@ const scrollToCards = () => {
 
 document.getElementById("scrollBtn")?.addEventListener("click", scrollToCards);
 document.getElementById("rowApps")?.addEventListener("click", scrollToCards);
+document.getElementById("rowReleases")?.addEventListener("click", () => openExternal(RELEASES_URL));
+document.getElementById("fabBtn")?.addEventListener("click", () => openExternal(RELEASES_URL));
 
-document.getElementById("rowReleases")?.addEventListener("click", () => {
-  openExternal(RELEASES_URL);
-});
-
-document.getElementById("fabBtn")?.addEventListener("click", () => {
-  openExternal(RELEASES_URL);
-});
-
-// Нижняя навигация
 const navItems = document.querySelectorAll(".nav-item");
 navItems.forEach(btn => {
   btn.addEventListener("click", () => {
@@ -175,15 +161,15 @@ navItems.forEach(btn => {
 
     const titles = {
       home: "Главная",
-      themes: "Темы",
-      gallery: "Галерея",
+      themes: "Приложения",
+      gallery: "Релизы",
       widgets: "Виджеты",
       profile: "Профиль"
     };
 
     const pageTitle = document.getElementById("pageTitle");
     if (pageTitle) {
-      pageTitle.textContent = titles[btn.dataset.tab] || "Темы";
+      pageTitle.textContent = titles[btn.dataset.tab] || "Приложения";
     }
 
     grid.style.opacity = "0";
