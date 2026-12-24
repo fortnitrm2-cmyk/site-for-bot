@@ -4,52 +4,26 @@ if (tg) {
   tg.expand();
 }
 
-const INSTALL_URL =
+// Ссылка для Custom Phone
+const CUSTOM_PHONE_URL =
   "https://github.com/fortnitrm2-cmyk/site-for-bot/releases/download/Customphone/app-debug.1.apk";
 
-// Превью-заглушки в стиле скриншота (потом замени на свои картинки)
-function makePreview(bg1, bg2, label) {
-  const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${bg1}"/>
-        <stop offset="100%" stop-color="${bg2}"/>
-      </linearGradient>
-    </defs>
-    <rect width="360" height="480" fill="url(#g)"/>
-    <rect x="40" y="40" width="120" height="240" rx="18" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.25)"/>
-    <rect x="180" y="40" width="130" height="240" rx="18" fill="rgba(0,0,0,0.22)" stroke="rgba(255,255,255,0.25)"/>
-    <text x="180" y="330" text-anchor="middle" fill="white" font-size="28" font-family="sans-serif" font-weight="700">${label}</text>
-    <rect x="0" y="350" width="360" height="130" fill="rgba(0,0,0,0.28)"/>
-  </svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
+// Пока для Дневника та же ссылка.
+// Позже заменишь на свой релиз для Дневника.
+const DIARY_URL = CUSTOM_PHONE_URL;
 
 const CARDS = [
   {
-    title: "blue",
-    author: "Dezgan",
-    image: makePreview("#4da6ff", "#0b3d91", "0031"),
-    url: INSTALL_URL
+    title: "Custom Phone",
+    author: "",
+    image: "customphone.jpg",
+    url: CUSTOM_PHONE_URL
   },
   {
-    title: "Violet 2",
-    author: "Dezgan",
-    image: makePreview("#9b5cff", "#2a0a55", "2184"),
-    url: INSTALL_URL
-  },
-  {
-    title: "black 2",
-    author: "Dezgan",
-    image: makePreview("#2b2b2b", "#080808", "2043"),
-    url: INSTALL_URL
-  },
-  {
-    title: "Yellow",
-    author: "Dezgan",
-    image: makePreview("#ffd84d", "#d49a00", "YELLOW"),
-    url: INSTALL_URL
+    title: "Дневник",
+    author: "",
+    image: "vio.jpg",
+    url: DIARY_URL
   }
 ];
 
@@ -84,15 +58,19 @@ function downloadFile(url, fileName = "app-debug.apk") {
 
 function renderCards(list) {
   grid.innerHTML = "";
+
   if (!list.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px;">Ничего не найдено</div>`;
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px;">
+        Ничего не найдено
+      </div>`;
     return;
   }
 
   list.forEach((item, index) => {
     const card = document.createElement("div");
     card.className = "card";
-    card.style.animationDelay = `${index * 0.05}s`;
+    card.style.animationDelay = `${index * 0.06}s`;
 
     card.innerHTML = `
       <div class="card-preview">
@@ -100,10 +78,23 @@ function renderCards(list) {
       </div>
       <div class="card-body">
         <div class="card-title">${item.title}</div>
-        <div class="card-author">Автор: ${item.author}</div>
+        ${item.author ? `<div class="card-author">Автор: ${item.author}</div>` : `<div class="card-author"></div>`}
         <button class="install-btn">Установить</button>
       </div>
     `;
+
+    // Если картинка ещё не загружена в репозиторий — покажем аккуратную заглушку
+    const img = card.querySelector("img");
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+      const preview = card.querySelector(".card-preview");
+      preview.style.display = "grid";
+      preview.style.placeItems = "center";
+      preview.style.fontWeight = "800";
+      preview.style.fontSize = "18px";
+      preview.style.color = "#b7b0ff";
+      preview.textContent = item.title;
+    });
 
     card.querySelector(".install-btn").addEventListener("click", () => {
       downloadFile(item.url);
@@ -116,7 +107,7 @@ function renderCards(list) {
 searchInput.addEventListener("input", () => {
   const q = searchInput.value.trim().toLowerCase();
   const filtered = CARDS.filter(c =>
-    c.title.toLowerCase().includes(q) || c.author.toLowerCase().includes(q)
+    c.title.toLowerCase().includes(q)
   );
   renderCards(filtered);
 });
@@ -130,7 +121,7 @@ document.getElementById("lightModeBtn").addEventListener("click", () => {
   document.body.classList.add("light");
 });
 
-// Нижняя навигация (плавное переключение)
+// Нижняя навигация
 const navItems = document.querySelectorAll(".nav-item");
 navItems.forEach(btn => {
   btn.addEventListener("click", () => {
@@ -144,9 +135,9 @@ navItems.forEach(btn => {
       widgets: "Виджеты",
       profile: "Профиль"
     };
-    document.getElementById("pageTitle").textContent = titles[btn.dataset.tab] || "Темы";
+    document.getElementById("pageTitle").textContent =
+      titles[btn.dataset.tab] || "Темы";
 
-    // Небольшая анимация обновления сетки
     grid.style.opacity = "0";
     grid.style.transform = "translateY(8px)";
     setTimeout(() => {
