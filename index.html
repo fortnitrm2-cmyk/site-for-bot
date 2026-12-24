@@ -3,53 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Темы</title>
+  <title>Сборник файлов</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-glow"></div>
+
   <div class="app">
-    <!-- Шапка -->
-    <header class="top-header">
-      <h1 id="pageTitle">Темы</h1>
-      <div class="mode-switch">
-        <button class="mode-btn" id="darkModeBtn" title="Тёмная">🌙</button>
-        <button class="mode-btn" id="lightModeBtn" title="Светлая">☀️</button>
-        <button class="mode-btn active" id="gridModeBtn" title="Сетка">⊞</button>
-      </div>
+    <!-- Верхняя панель -->
+    <header class="top-bar">
+      <button class="pill profile-pill" id="profileBtn">
+        <span class="avatar" id="avatar">M</span>
+        <span id="userName">Mr_solven</span>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="pill storage-pill" id="releasesTopBtn">
+        <span class="pill-icon">📦</span>
+        <span>Файлы</span>
+      </button>
     </header>
 
-    <!-- Поиск -->
-    <div class="search-box">
-      <span class="search-ico">🔍</span>
-      <input type="text" id="searchInput" placeholder="Найти тему онлайн..." />
+    <!-- Синий баннер -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Скачивай файлы<br>бесплатно</h1>
+        <p>Выбирай приложение и нажимай «Установить»</p>
+      </div>
+      <div class="hero-art">
+        <span class="badge-green">+APK</span>
+        <div class="octo">
+          <span>📦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Основная карточка -->
+    <section class="card main-card">
+      <div class="card-head">
+        <h2>СБОРНИК</h2>
+        <span class="tag-green">FILES</span>
+      </div>
+
+      <div class="status-box">
+        <div class="status-top">
+          <span class="dot"></span>
+          <strong id="statusTitle">Каталог доступен</strong>
+          <span class="muted" id="statusDate">сегодня</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="status-bottom">
+          <span class="muted" id="appsCounter">Приложений: 2</span>
+          <span class="muted">готово к скачиванию</span>
+        </div>
+      </div>
+
+      <button class="coral-btn" id="openCatalogBtn">
+        🚀 Выбрать приложение
+      </button>
+      <p class="hint">Нажми на кнопку, чтобы перейти к карточкам приложений</p>
+    </section>
+
+    <!-- Строка 1: Доступные приложения -->
+    <section class="row-card" id="availableRow">
+      <div class="row-icon">🌍</div>
+      <div class="row-body">
+        <div class="row-title">Доступные приложения</div>
+        <div class="mini-icons">
+          <span class="mini-chip">📱</span>
+          <span class="mini-chip">📓</span>
+          <span class="mini-chip">⚡</span>
+          <span class="mini-chip">📦</span>
+          <span class="mini-chip">🎨</span>
+          <span class="mini-chip">🔧</span>
+        </div>
+      </div>
+      <span class="chev">›</span>
+    </section>
+
+    <!-- Строка 2: Релизы -->
+    <section class="row-card" id="releasesRow">
+      <div class="row-icon star">★</div>
+      <div class="row-body">
+        <div class="row-title">
+          GitHub Releases
+          <span class="tag-outline">APK</span>
+        </div>
+        <div class="row-sub">Все файлы — в нашем репозитории</div>
+      </div>
+      <span class="chev">›</span>
+    </section>
+
+    <!-- Поиск (появляется по кнопке или всегда доступен) -->
+    <div class="search-wrapper" id="searchWrapper">
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input type="text" id="searchInput" placeholder="Найти приложение..." />
+      </div>
     </div>
 
-    <!-- Сетка карточек -->
-    <main class="cards-grid" id="cardsGrid"></main>
+    <!-- Сетка карточек приложений (стиль первого скрина) -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="section-header">
+        <span>Приложения</span>
+        <button class="search-toggle" id="searchToggle">🔍 Поиск</button>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
   </div>
 
-  <!-- Нижняя навигация -->
-  <nav class="bottom-nav">
-    <button class="nav-item" data-tab="home">
-      <span class="nav-ico">🏠</span>
-      <span>Главная</span>
-    </button>
-    <button class="nav-item active" data-tab="themes">
-      <span class="nav-ico">❐</span>
-      <span>Темы</span>
-    </button>
-    <button class="nav-item" data-tab="gallery">
-      <span class="nav-ico">🖼</span>
-      <span>Галерея</span>
-    </button>
-    <button class="nav-item" data-tab="widgets">
-      <span class="nav-ico">▦</span>
-      <span>Виджеты</span>
-    </button>
-    <button class="nav-item" data-tab="profile">
-      <span class="nav-ico">👤</span>
-      <span>Профиль</span>
+  <!-- Нижняя навигация + круглая кнопка справа -->
+  <nav class="bottom-dock">
+    <div class="bottom-nav">
+      <button class="nav-item active" data-nav="home">
+        <span class="nav-ico">🛡️</span>
+        <span>Главная</span>
+      </button>
+      <button class="nav-item" data-nav="catalog">
+        <span class="nav-ico">◎</span>
+        <span>Приложения</span>
+      </button>
+      <button class="nav-item" data-nav="releases">
+        <span class="nav-ico">📦</span>
+        <span>Релизы</span>
+      </button>
+      <button class="nav-item" data-nav="more">
+        <span class="nav-ico">•••</span>
+        <span>Другое</span>
+      </button>
+    </div>
+
+    <button class="fab-dock" id="fabBtn" title="Обновить">
+      🔗
     </button>
   </nav>
 
