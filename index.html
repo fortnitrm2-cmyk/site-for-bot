@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Каталог файлов</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="app">
+    <!-- Верхняя панель -->
+    <header class="top-bar">
+      <div class="pill profile-pill">
+        <div class="avatar" id="avatar">M</div>
+        <span id="userName">Гость</span>
+        <span class="chev">›</span>
+      </div>
+      <div class="pill storage-pill" id="releasesBtn">
+        <span class="pill-icon">📦</span>
+        <span>Релизы</span>
+      </div>
+    </header>
+
+    <!-- Баннер -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Файлы приложений<br>в один клик</h1>
+        <p>Скачивай последние версии прямо из релизов</p>
+      </div>
+      <div class="hero-art">
+        <span class="badge-green">NEW</span>
+        <div class="cube">📦</div>
+      </div>
+    </section>
+
+    <!-- Переключаемые экраны -->
+    <main id="screens">
+      <!-- ЭКРАН: ФАЙЛЫ -->
+      <section class="screen active" data-screen="files">
+        <div class="card main-card">
+          <div class="card-head">
+            <h2>СБОРНИК</h2>
+            <span class="tag-green">FILES</span>
+          </div>
+
+          <div class="status-box">
+            <div class="status-top">
+              <span class="dot"></span>
+              <strong>Каталог обновлён</strong>
+              <span class="muted">сейчас</span>
+            </div>
+            <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
+            <div class="status-bottom">
+              <span class="muted" id="appsCount">Файлов: 0</span>
+              <span class="muted">GitHub Releases</span>
+            </div>
+          </div>
+
+          <button class="coral-btn" id="scrollToCatalog">
+            🚀 Открыть каталог
+          </button>
+          <p class="hint">Выбери нужный файл и нажми «Скачать»</p>
+        </div>
+
+        <div class="card row-card" id="categoriesCard">
+          <div class="row-icon">🌍</div>
+          <div class="row-body">
+            <div class="row-title">Категории</div>
+            <div class="chips">
+              <span class="chip">APK</span>
+              <span class="chip">Моды</span>
+              <span class="chip">Утилиты</span>
+              <span class="chip">Игры</span>
+              <span class="chip">Темы</span>
+            </div>
+          </div>
+          <span class="chev">›</span>
+        </div>
+
+        <div class="section-title">Доступные файлы</div>
+        <div id="catalogList" class="file-list"></div>
+      </section>
+
+      <!-- ЭКРАН: ПРИЛОЖЕНИЯ -->
+      <section class="screen" data-screen="apps">
+        <div class="section-title">Все приложения</div>
+        <div id="appsList" class="file-list"></div>
+      </section>
+
+      <!-- ЭКРАН: НЕДАВНИЕ -->
+      <section class="screen" data-screen="recent">
+        <div class="section-title">Недавние обновления</div>
+        <div id="recentList" class="file-list"></div>
+      </section>
+
+      <!-- ЭКРАН: ДРУГОЕ -->
+      <section class="screen" data-screen="more">
+        <div class="card">
+          <div class="card-head">
+            <h2>Инфо</h2>
+            <span class="tag-green">ABOUT</span>
+          </div>
+          <p class="hint" style="text-align:left; margin:0;">
+            Сайт-каталог файлов. Ссылки на скачивание берутся из GitHub Releases.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="files">
+        <span class="nav-ico">⚡</span>
+        <span>Файлы</span>
+      </button>
+      <button class="nav-item" data-tab="apps">
+        <span class="nav-ico">◎</span>
+        <span>Приложения</span>
+      </button>
+      <button class="nav-item" data-tab="recent">
+        <span class="nav-ico">▣</span>
+        <span>Недавние</span>
+      </button>
+      <button class="nav-item" data-tab="more">
+        <span class="nav-ico">•••</span>
+        <span>Другое</span>
+      </button>
+    </nav>
+
+    <button class="fab" id="refreshBtn" title="Обновить">🔗</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
