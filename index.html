@@ -5,41 +5,572 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Сборник файлов</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg: #050705;
+      --card: #151815;
+      --card-2: #1b1f1b;
+      --border: #272d27;
+      --text: #ffffff;
+      --muted: #98a198;
+      --green: #c7ff4c;
+      --coral: #ff6e59;
+      --accent: #b8b2ff;
+      --accent-text: #18152e;
+    }
+
+    body.light {
+      --bg: #f4f4f8;
+      --card: #ffffff;
+      --card-2: #ececf4;
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #121216;
+      --muted: #6b6b7a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(150, 205, 60, 0.18), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 135px;
+    }
+
+    /* Верх */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px 6px 7px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #4c57ff;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chev {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .mode-btn.active {
+      background: var(--card-2);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    /* Баннер */
+    .hero {
+      background: linear-gradient(135deg, #1d28f3, #6554ff);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .hero-text h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .hero-text p {
+      margin: 0;
+      font-size: 12.5px;
+      opacity: 0.9;
+      max-width: 210px;
+    }
+
+    .hero-art {
+      position: relative;
+      padding: 10px;
+    }
+
+    .hero-cube {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #e9edf4, #aab3c5);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transform: rotate(8deg);
+    }
+
+    .badge-green {
+      position: absolute;
+      top: 0;
+      right: -6px;
+      background: var(--green);
+      color: #10140c;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    /* Карточки дашборда */
+    .card,
+    .row-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      padding: 16px;
+    }
+
+    .main-card {
+      background: linear-gradient(180deg, #161916, #121412);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-green {
+      background: var(--green);
+      color: #10140c;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-box {
+      border: 1px solid rgba(255, 110, 89, 0.38);
+      background: rgba(255, 110, 89, 0.06);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .status-top .muted {
+      margin-left: auto;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 10px var(--coral);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress {
+      height: 6px;
+      background: #2a2f2a;
+      border-radius: 999px;
+      margin: 10px 0 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--coral);
+      border-radius: 999px;
+    }
+
+    .status-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .coral-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 15px;
+      background: var(--coral);
+      color: #171000;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Строки */
+    .row-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .row-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #202520;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .row-icon.star {
+      color: #ffd34a;
+      border: 1px solid rgba(255, 211, 74, 0.45);
+    }
+
+    .row-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .mini-icons {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-chip {
+      width: 24px;
+      height: 18px;
+      border-radius: 5px;
+      background: #262b26;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+
+    .tag-outline {
+      font-size: 10px;
+      color: #ffd34a;
+      border: 1px solid rgba(255, 211, 74, 0.45);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Поиск */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .search-ico {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Заголовок и сетка */
+    .catalog-header {
+      margin: 16px 2px 10px;
+    }
+
+    .catalog-header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Карточки из app.js */
+    .cards-grid .card {
+      margin-bottom: 0;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      animation: cardIn 0.3s ease both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-preview {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--card-2);
+      overflow: hidden;
+    }
+
+    .card-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 12px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-author {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+
+    .install-btn {
+      margin-top: auto;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 900;
+      padding: 12px 8px;
+      cursor: pointer;
+    }
+
+    /* Нижний док */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      width: calc(100% - 24px);
+      max-width: 456px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .bottom-nav {
+      flex: 1;
+      background: rgba(20, 23, 20, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 2px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .nav-ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--green);
+      background: rgba(199, 255, 76, 0.08);
+    }
+
+    .fab-dock {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid #343b34;
+      background: #1d211d;
+      color: #ff9d6b;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
 </head>
 <body>
   <div class="bg-glow"></div>
 
   <div class="app">
-    <!-- Верхняя панель -->
     <header class="top-bar">
-      <button class="pill profile-pill" id="profileBtn">
-        <span class="avatar" id="avatar">M</span>
-        <span id="userName">Mr_solven</span>
+      <div class="pill profile-pill">
+        <div class="avatar">M</div>
+        <span>Mr_solven</span>
         <span class="chev">›</span>
-      </button>
+      </div>
 
-      <button class="pill storage-pill" id="releasesTopBtn">
-        <span class="pill-icon">📦</span>
-        <span>Файлы</span>
-      </button>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="darkModeBtn" title="Тёмная">🌙</button>
+        <button class="mode-btn" id="lightModeBtn" title="Светлая">☀️</button>
+        <button class="mode-btn" title="Сетка">⊞</button>
+      </div>
     </header>
 
-    <!-- Синий баннер -->
     <section class="hero">
       <div class="hero-text">
-        <h1>Скачивай файлы<br>бесплатно</h1>
-        <p>Выбирай приложение и нажимай «Установить»</p>
+        <h1>Скачивай приложения бесплатно</h1>
+        <p>Выбирай карточку и нажимай «Установить»</p>
       </div>
       <div class="hero-art">
         <span class="badge-green">+APK</span>
-        <div class="octo">
-          <span>📦</span>
-        </div>
+        <div class="hero-cube">📦</div>
       </div>
     </section>
 
-    <!-- Основная карточка -->
     <section class="card main-card">
       <div class="card-head">
         <h2>СБОРНИК</h2>
@@ -49,26 +580,21 @@
       <div class="status-box">
         <div class="status-top">
           <span class="dot"></span>
-          <strong id="statusTitle">Каталог доступен</strong>
-          <span class="muted" id="statusDate">сегодня</span>
+          <strong>Каталог доступен</strong>
+          <span class="muted">сегодня</span>
         </div>
-        <div class="progress">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <div class="progress"><div class="progress-fill"></div></div>
         <div class="status-bottom">
-          <span class="muted" id="appsCounter">Приложений: 2</span>
+          <span class="muted">Приложений: 2</span>
           <span class="muted">готово к скачиванию</span>
         </div>
       </div>
 
-      <button class="coral-btn" id="openCatalogBtn">
-        🚀 Выбрать приложение
-      </button>
+      <button class="coral-btn" id="scrollBtn">🚀 Выбрать приложение</button>
       <p class="hint">Нажми на кнопку, чтобы перейти к карточкам приложений</p>
     </section>
 
-    <!-- Строка 1: Доступные приложения -->
-    <section class="row-card" id="availableRow">
+    <section class="row-card" id="rowApps">
       <div class="row-icon">🌍</div>
       <div class="row-body">
         <div class="row-title">Доступные приложения</div>
@@ -84,8 +610,7 @@
       <span class="chev">›</span>
     </section>
 
-    <!-- Строка 2: Релизы -->
-    <section class="row-card" id="releasesRow">
+    <section class="row-card" id="rowReleases">
       <div class="row-icon star">★</div>
       <div class="row-body">
         <div class="row-title">
@@ -97,48 +622,43 @@
       <span class="chev">›</span>
     </section>
 
-    <!-- Поиск (появляется по кнопке или всегда доступен) -->
-    <div class="search-wrapper" id="searchWrapper">
-      <div class="search-box">
-        <span class="search-ico">🔍</span>
-        <input type="text" id="searchInput" placeholder="Найти приложение..." />
-      </div>
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input type="text" id="searchInput" placeholder="Найти приложение..." />
     </div>
 
-    <!-- Сетка карточек приложений (стиль первого скрина) -->
-    <section class="catalog-section" id="catalogSection">
-      <div class="section-header">
-        <span>Приложения</span>
-        <button class="search-toggle" id="searchToggle">🔍 Поиск</button>
-      </div>
-      <div class="cards-grid" id="cardsGrid"></div>
-    </section>
+    <div class="catalog-header" id="catalogHeader">
+      <h1 id="pageTitle">Приложения</h1>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
   </div>
 
-  <!-- Нижняя навигация + круглая кнопка справа -->
   <nav class="bottom-dock">
     <div class="bottom-nav">
-      <button class="nav-item active" data-nav="home">
+      <button class="nav-item active" data-tab="home">
         <span class="nav-ico">🛡️</span>
         <span>Главная</span>
       </button>
-      <button class="nav-item" data-nav="catalog">
+      <button class="nav-item" data-tab="themes">
         <span class="nav-ico">◎</span>
         <span>Приложения</span>
       </button>
-      <button class="nav-item" data-nav="releases">
+      <button class="nav-item" data-tab="gallery">
         <span class="nav-ico">📦</span>
         <span>Релизы</span>
       </button>
-      <button class="nav-item" data-nav="more">
-        <span class="nav-ico">•••</span>
-        <span>Другое</span>
+      <button class="nav-item" data-tab="widgets">
+        <span class="nav-ico">▦</span>
+        <span>Виджеты</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <span class="nav-ico">👤</span>
+        <span>Профиль</span>
       </button>
     </div>
 
-    <button class="fab-dock" id="fabBtn" title="Обновить">
-      🔗
-    </button>
+    <button class="fab-dock" id="fabBtn" title="Релизы">🔗</button>
   </nav>
 
   <script src="app.js"></script>
