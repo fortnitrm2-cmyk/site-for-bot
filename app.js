@@ -4,13 +4,12 @@ if (tg) {
   tg.expand();
 }
 
-// Ссылка для Custom Phone
+// === НАСТРОЙКИ (НЕ ТРОГАЕМ) ===
 const CUSTOM_PHONE_URL =
   "https://github.com/fortnitrm2-cmyk/site-for-bot/releases/download/Customphone/app-debug.1.apk";
 
-// Пока для Дневника та же ссылка.
-// Позже заменишь на свой релиз для Дневника.
-const DIARY_URL = "https://github.com/fortnitrm2-cmyk/site-for-bot/releases/download/%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA/default.apk";
+const DIARY_URL =
+  "https://github.com/fortnitrm2-cmyk/site-for-bot/releases/download/%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA/default.apk";
 
 const CARDS = [
   {
@@ -26,9 +25,22 @@ const CARDS = [
     url: DIARY_URL
   }
 ];
+// ==============================
+
+const RELEASES_URL =
+  "https://github.com/fortnitrm2-cmyk/site-for-bot/releases";
 
 const grid = document.getElementById("cardsGrid");
 const searchInput = document.getElementById("searchInput");
+
+function openExternal(url) {
+  if (!url) return;
+  if (tg && typeof tg.openLink === "function") {
+    tg.openLink(url);
+  } else {
+    window.open(url, "_blank");
+  }
+}
 
 function downloadFile(url, fileName = "app-debug.apk") {
   if (!url) return;
@@ -63,7 +75,8 @@ function renderCards(list) {
     grid.innerHTML = `
       <div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px;">
         Ничего не найдено
-      </div>`;
+      </div>
+    `;
     return;
   }
 
@@ -83,7 +96,6 @@ function renderCards(list) {
       </div>
     `;
 
-    // Если картинка ещё не загружена в репозиторий — покажем аккуратную заглушку
     const img = card.querySelector("img");
     img.addEventListener("error", () => {
       img.style.display = "none";
@@ -104,21 +116,54 @@ function renderCards(list) {
   });
 }
 
-searchInput.addEventListener("input", () => {
-  const q = searchInput.value.trim().toLowerCase();
-  const filtered = CARDS.filter(c =>
-    c.title.toLowerCase().includes(q)
-  );
-  renderCards(filtered);
-});
+// Поиск
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    const filtered = CARDS.filter(c =>
+      c.title.toLowerCase().includes(q)
+    );
+    renderCards(filtered);
+  });
+}
 
 // Переключатель темы
-document.getElementById("darkModeBtn").addEventListener("click", () => {
-  document.body.classList.remove("light");
+const darkBtn = document.getElementById("darkModeBtn");
+const lightBtn = document.getElementById("lightModeBtn");
+
+if (darkBtn) {
+  darkBtn.addEventListener("click", () => {
+    document.body.classList.remove("light");
+    darkBtn.classList.add("active");
+    lightBtn?.classList.remove("active");
+  });
+}
+
+if (lightBtn) {
+  lightBtn.addEventListener("click", () => {
+    document.body.classList.add("light");
+    lightBtn.classList.add("active");
+    darkBtn?.classList.remove("active");
+  });
+}
+
+// Кнопки перехода к каталогу и релизам
+const scrollToCards = () => {
+  document.getElementById("catalogHeader")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+};
+
+document.getElementById("scrollBtn")?.addEventListener("click", scrollToCards);
+document.getElementById("rowApps")?.addEventListener("click", scrollToCards);
+
+document.getElementById("rowReleases")?.addEventListener("click", () => {
+  openExternal(RELEASES_URL);
 });
 
-document.getElementById("lightModeBtn").addEventListener("click", () => {
-  document.body.classList.add("light");
+document.getElementById("fabBtn")?.addEventListener("click", () => {
+  openExternal(RELEASES_URL);
 });
 
 // Нижняя навигация
@@ -135,8 +180,11 @@ navItems.forEach(btn => {
       widgets: "Виджеты",
       profile: "Профиль"
     };
-    document.getElementById("pageTitle").textContent =
-      titles[btn.dataset.tab] || "Темы";
+
+    const pageTitle = document.getElementById("pageTitle");
+    if (pageTitle) {
+      pageTitle.textContent = titles[btn.dataset.tab] || "Темы";
+    }
 
     grid.style.opacity = "0";
     grid.style.transform = "translateY(8px)";
