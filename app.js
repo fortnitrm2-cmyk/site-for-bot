@@ -10,7 +10,7 @@ const CUSTOM_PHONE_URL =
 
 // Пока для Дневника та же ссылка.
 // Позже заменишь на свой релиз для Дневника.
-const DIARY_URL = CUSTOM_PHONE_URL;
+const DIARY_URL = "https://github.com/fortnitrm2-cmyk/site-for-bot/releases/download/%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA/default.apk";
 
 const CARDS = [
   {
