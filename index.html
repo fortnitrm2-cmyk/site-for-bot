@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Сборник файлов</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -42,6 +41,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .bg-glow {
@@ -57,7 +57,7 @@
       z-index: 1;
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px 14px 130px;
+      padding: 14px 14px 125px;
     }
 
     /* Верхняя панель */
@@ -81,7 +81,6 @@
       font-size: 14px;
       font-weight: 700;
       max-width: 65%;
-      cursor: pointer;
     }
 
     .pill span#userName {
@@ -146,6 +145,16 @@
       box-shadow: inset 0 0 0 1px var(--border);
     }
 
+    /* Экраны с плавным переключением */
+    .screen {
+      animation: screenIn 0.28s ease both;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Баннер */
     .hero {
       background: linear-gradient(135deg, #1d28f3, #6554ff);
@@ -202,7 +211,7 @@
       z-index: 2;
     }
 
-    /* Карточки дашборда */
+    /* Дашборд карточки */
     .card,
     .row-card {
       background: var(--card);
@@ -394,7 +403,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 14px;
-      margin: 14px 0;
+      margin-bottom: 14px;
     }
 
     .search-ico {
@@ -415,9 +424,8 @@
       color: var(--muted);
     }
 
-    /* Заголовок и сетка */
     .catalog-header {
-      margin: 16px 2px 10px;
+      margin: 6px 2px 12px;
     }
 
     .catalog-header h1 {
@@ -426,6 +434,7 @@
       font-weight: 900;
     }
 
+    /* Сетка */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -433,7 +442,6 @@
       width: 100%;
     }
 
-    /* Карточки из app.js */
     .cards-grid .card {
       width: 100%;
       min-width: 0;
@@ -453,7 +461,7 @@
 
     .card-preview {
       width: 100%;
-      height: 190px;
+      height: 165px;
       background: #111;
       overflow: hidden;
       flex-shrink: 0;
@@ -475,9 +483,9 @@
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -497,9 +505,9 @@
       border-radius: 14px;
       background: var(--accent);
       color: var(--accent-text);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
-      padding: 12px 8px;
+      padding: 11px 8px;
       cursor: pointer;
     }
 
@@ -525,7 +533,7 @@
       border-radius: 26px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 2px;
     }
 
@@ -533,18 +541,19 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      padding: 7px 2px;
+      gap: 3px;
+      padding: 8px 2px;
       border-radius: 20px;
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .nav-ico {
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1;
     }
 
@@ -566,41 +575,15 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
-    .profile-card-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .profile-avatar-big {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: #4c57ff;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      font-weight: 800;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .profile-avatar-big img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
   </style>
 </head>
 <body>
   <div class="bg-glow"></div>
 
   <div class="app">
-    <!-- Верхняя панель: профиль теперь динамический -->
+    <!-- Верхняя панель: динамический профиль TG -->
     <header class="top-bar">
-      <div class="pill profile-pill" id="profilePill">
+      <div class="pill profile-pill">
         <div class="avatar" id="avatar">U</div>
         <span id="userName">Загрузка...</span>
         <span class="chev">›</span>
@@ -613,11 +596,11 @@
       </div>
     </header>
 
-    <!-- Главный дашборд (вкладка Главная) -->
-    <div id="dashboard">
+    <!-- Экран: Главная -->
+    <section class="screen" id="screenHome">
       <section class="hero">
         <div class="hero-text">
-          <h1 id="heroGreeting">Скачивай приложения бесплатно</h1>
+          <h1>Скачивай приложения бесплатно</h1>
           <p>Выбирай карточку и нажимай «Установить»</p>
         </div>
         <div class="hero-art">
@@ -640,7 +623,7 @@
           </div>
           <div class="progress"><div class="progress-fill"></div></div>
           <div class="status-bottom">
-            <span class="muted">Приложений: 2</span>
+            <span class="muted" id="appsCountBottom">Приложений: 2</span>
             <span class="muted">готово к скачиванию</span>
           </div>
         </div>
@@ -676,45 +659,10 @@
         </div>
         <span class="chev">›</span>
       </section>
-    </div>
+    </section>
 
-    <!-- Блок Релизы -->
-    <div id="releasesBox" style="display:none;">
-      <section class="card">
-        <div class="card-head">
-          <h2>РЕЛИЗЫ</h2>
-          <span class="tag-green">GITHUB</span>
-        </div>
-        <p class="hint" style="text-align:left; margin:0 0 14px;">
-          Все APK-файлы хранятся в разделе Releases нашего GitHub-репозитория.
-        </p>
-        <button class="coral-btn" id="openReleasesBtn">📦 Открыть GitHub Releases</button>
-      </section>
-    </div>
-
-    <!-- Блок Другое / Профиль -->
-    <div id="moreBox" style="display:none;">
-      <section class="card">
-        <div class="card-head">
-          <h2>ПРОФИЛЬ</h2>
-          <span class="tag-green">TG</span>
-        </div>
-        <div class="profile-card-row">
-          <div class="profile-avatar-big" id="profileAvatarBig">U</div>
-          <div>
-            <div id="profileFullName" style="font-size:17px;font-weight:800;">Пользователь</div>
-            <div id="profileUsername" class="muted" style="margin-top:3px;">@username</div>
-            <div id="profileId" class="muted" style="margin-top:2px;">ID: —</div>
-          </div>
-        </div>
-        <p class="hint" style="text-align:left; margin:0;">
-          Данные автоматически берутся из Telegram Mini App.
-        </p>
-      </section>
-    </div>
-
-    <!-- Каталог карточек -->
-    <div id="catalogSection">
+    <!-- Экран: Приложения -->
+    <section class="screen" id="screenApps" style="display:none;">
       <div class="search-box">
         <span class="search-ico">🔍</span>
         <input type="text" id="searchInput" placeholder="Найти приложение..." />
@@ -725,9 +673,10 @@
       </div>
 
       <div class="cards-grid" id="cardsGrid"></div>
-    </div>
+    </section>
   </div>
 
+  <!-- Нижняя навигация: 3 вкладки + круглая кнопка -->
   <nav class="bottom-dock">
     <div class="bottom-nav">
       <button class="nav-item active" data-tab="home">
@@ -742,15 +691,11 @@
         <span class="nav-ico">📦</span>
         <span>Релизы</span>
       </button>
-      <button class="nav-item" data-tab="more">
-        <span class="nav-ico">👤</span>
-        <span>Другое</span>
-      </button>
     </div>
 
     <button class="fab-dock" id="fabBtn" title="Релизы">🔗</button>
   </nav>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
